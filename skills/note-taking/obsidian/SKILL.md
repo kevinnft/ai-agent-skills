@@ -6,6 +6,8 @@ source_license: MIT
 source_repo: NousResearch/hermes-agent
 source_url: https://github.com/NousResearch/hermes-agent/tree/main/skills/note-taking/obsidian
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Obsidian Vault

@@ -11,6 +11,7 @@ source_license: MIT
 source_repo: NousResearch/hermes-agent
 source_url: https://github.com/NousResearch/hermes-agent/tree/main/skills/yuanbao
 language: zh
+metadata.hermes.tags: []
 ---
 
 # Yuanbao Group Interaction

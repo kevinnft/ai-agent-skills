@@ -6,6 +6,8 @@ source_url: "https://github.com/mattpocock/skills"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a PRD. Do NOT interview the user — just synthesize what you already know.

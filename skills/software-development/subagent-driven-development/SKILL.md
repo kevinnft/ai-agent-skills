@@ -13,6 +13,7 @@ source_repo: obra/superpowers
 source_url: https://github.com/obra/superpowers
 source_license: MIT
 language: en
+metadata.hermes.tags: []
 ---
 
 # Subagent-Driven Development

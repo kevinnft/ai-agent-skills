@@ -15,6 +15,8 @@ source_license: MIT
 source_repo: NousResearch/hermes-agent
 source_url: https://github.com/NousResearch/hermes-agent/tree/main/skills/creative/songwriting-and-ai-music
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Songwriting & AI Music Generation

@@ -6,6 +6,8 @@ related_skills: [social-media-slideshow-video, xurl]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Social Media Account Audit

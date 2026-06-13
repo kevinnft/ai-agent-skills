@@ -7,6 +7,8 @@ source_license: MIT
 source_repo: NousResearch/hermes-agent
 source_url: https://github.com/NousResearch/hermes-agent/tree/main/skills/gaming/pokemon-player
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 # Pokemon Player
 

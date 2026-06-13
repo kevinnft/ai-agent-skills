@@ -12,6 +12,8 @@ metadata:
 origin: unknown
 source_license: see upstream
 language: zh
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # 软著申请资料生成

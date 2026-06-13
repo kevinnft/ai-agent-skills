@@ -5,6 +5,8 @@ tags: [crypto, token-analysis, defi, research, trading, airdrop, risk-assessment
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Crypto Token Deep Analysis Framework

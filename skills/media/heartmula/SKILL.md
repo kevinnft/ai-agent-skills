@@ -11,6 +11,7 @@ source_license: MIT
 source_repo: NousResearch/hermes-agent
 source_url: https://github.com/NousResearch/hermes-agent/tree/main/skills/media/heartmula
 language: en
+metadata.hermes.tags: []
 ---
 
 # HeartMuLa - Open-Source Music Generation

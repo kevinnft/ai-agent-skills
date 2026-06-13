@@ -6,6 +6,8 @@ source_url: "https://github.com/mattpocock/skills"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 This skill will be invoked when the user wants to create a refactor request. You should go through the steps below. You may skip steps if you don't consider them necessary.

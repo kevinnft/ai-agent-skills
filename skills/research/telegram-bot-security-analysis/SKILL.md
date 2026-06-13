@@ -5,6 +5,8 @@ tags: [telegram, security, reverse-engineering, bot-api, exploit-analysis]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Telegram Bot Security Analysis

@@ -4,6 +4,8 @@ description: Setup Obsidian mobile sync via GitHub (free) or Obsidian Sync (paid
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Obsidian Mobile Sync

@@ -6,6 +6,8 @@ related_skills: [architecture-diagram, ascii-art, excalidraw]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Visual Assets Generation

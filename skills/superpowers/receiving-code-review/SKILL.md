@@ -6,6 +6,8 @@ source_url: "https://github.com/obra/superpowers"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Code Review Reception

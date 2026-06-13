@@ -4,6 +4,8 @@ description: Passive domain reconnaissance using Python stdlib. Use this skill f
 license: MIT
 origin: original
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 Passive domain intelligence using only Python stdlib and public data sources.

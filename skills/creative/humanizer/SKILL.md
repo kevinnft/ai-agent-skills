@@ -15,6 +15,7 @@ source_repo: blader/humanizer
 source_url: https://github.com/blader/humanizer
 source_license: MIT
 language: en
+metadata.hermes.tags: []
 ---
 
 # Humanizer: Remove AI Writing Patterns

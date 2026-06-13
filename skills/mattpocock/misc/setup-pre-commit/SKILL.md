@@ -6,6 +6,8 @@ source_url: "https://github.com/mattpocock/skills"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Setup Pre-Commit Hooks

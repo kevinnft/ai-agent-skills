@@ -10,6 +10,8 @@ source_url: "https://github.com/mattpocock/skills"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 Respond terse like smart caveman. All technical substance stay. Only fluff die.

@@ -4,6 +4,8 @@ description: "PIL + ffmpeg slideshow videos: product reviews, promos, TikTok/Ree
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Social Media Slideshow Video Generator

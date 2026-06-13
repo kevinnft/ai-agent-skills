@@ -6,6 +6,8 @@ related_skills: [vps-security-hardening]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # VPS Cleanup

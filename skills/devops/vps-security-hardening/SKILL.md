@@ -5,6 +5,8 @@ tags: [security, vps, ssh, fail2ban, linux, ubuntu]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # VPS Security Hardening

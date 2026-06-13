@@ -15,6 +15,7 @@ source_repo: Hyaxia/blogwatcher
 source_url: https://github.com/Hyaxia/blogwatcher
 source_license: MIT
 language: en
+metadata.hermes.tags: []
 ---
 
 # Blogwatcher

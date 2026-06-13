@@ -4,6 +4,9 @@ description: Run 150+ AI applications in the cloud via the inference.sh platform
 source_url: https://inference.sh
 origin: original
 language: en
+version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # inference.sh

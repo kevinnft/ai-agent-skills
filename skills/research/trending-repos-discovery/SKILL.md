@@ -6,6 +6,8 @@ related_skills: [github-repo-management, ecosystem-tool-evaluation]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Trending Repos Discovery

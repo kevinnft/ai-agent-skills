@@ -5,6 +5,8 @@ tags: [crypto, mining, blockchain, optimization, parallel-processing]
 origin: unknown
 source_license: see upstream
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Crypto Mining Setup & Optimization

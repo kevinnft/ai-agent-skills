@@ -6,6 +6,8 @@ source_url: "https://github.com/addyosmani/agent-skills"
 source_license: "MIT"
 origin: aggregated
 language: en
+version: 1.0.0
+metadata.hermes.tags: []
 ---
 
 # Browser Testing with DevTools
