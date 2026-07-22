@@ -6,7 +6,7 @@ PyGithub>=2.1.1
 
 # skills-api.py
 flask>=3.0.0
-flask-cors>=4.0.0
+flask-cors>=6.0.5
 
 # release.py (Telegram notifications)
 requests>=2.31.0
