@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-07-22
+
+Professional polish pass: fix stale security docs, align provenance counts, remove misleading badges, harden the shell installer, and steer every agent install path through the real installer.
+
+### Fixed
+- **`SECURITY.md` supported versions** were stuck on 1.0.x/1.1.x while the latest release is 1.7.x. Table now lists 1.7.x and 1.6.x as supported.
+- **Security reporting wording** no longer labels a GitHub advisory link as "Email".
+- **README provenance counts** corrected: `origin: original` is **63** (was documented as 61). Stats block now matches live frontmatter (89/63/11/22 + 6 submodule skills without this repo's `origin:` contract).
+- **README tooling table** said CI had 22 unit tests; actual suite is **28**.
+- **Misleading badges removed**: GitHub "downloads" (not meaningful for a skill catalog without binary assets) and OpenSSF Scorecard (score endpoint 404 for this repo). Replaced with a Security policy badge.
+- **Claude / Cursor / custom quick start** no longer recommend raw `cp -r skills/*` (last-write-wins on duplicate names; ignores submodule trap). They now call `install.sh` / `install.py` with `--agent` and a preset.
+- **`docs/installation.md`** category count 26 → 28; installer-first paths; documents `--validate-only` / `--dry-run` / presets.
+- **`NOTICE`**: submodule licenses filled as MIT (kepano/obsidian-skills, handsomestWei/patent-disclosure-skill); baoyu-skills marked MIT; Hermes-agent + baoyu sources listed explicitly.
+
+### Changed
+- **`scripts/install.sh`**: `set +e` → `set -euo pipefail`, with `((var++))` arithmetic rewritten so zero-increments do not abort under `set -e`. Version banner **1.7.2**.
+- **`scripts/install.py`**: version banner **1.7.2** (feature parity unchanged).
+- **README dual-use guidance**: red-team / dual-use skills called out as opt-in (`--category red-teaming` / `--preset agentic`), with pointer to `SECURITY.md`.
+- **SECURITY.md**: dual-use skill section, installer scope, safer "trusted sources" wording (removed inflated star claims).
+
+### Added
+- **`.github/dependabot.yml`** — weekly GitHub Actions updates + monthly pip updates for tooling deps.
+
+### Why patch bump (1.7.1 → 1.7.2)
+- Docs accuracy, security policy refresh, installer hardening, and badge honesty. No skill content changed. Installer CLI flags are unchanged; default behavior remains install-all unless a preset/category is given.
+
 ## [1.7.1] - 2026-05-15
 
 Reliability + honesty pass triggered by an external review. Fixes one footgun in `install.sh` that silently performed filesystem writes, surfaces the submodule trap that hid 6 skills from clones without `--recurse-submodules`, and finishes the v1.6.0 hyperbole sweep into the `docs/` tree (README was already clean).

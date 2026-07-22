@@ -1,10 +1,10 @@
 #!/bin/bash
-set +e
+set -euo pipefail
 
 # AI Agent Skills - Installation Script
 # Installs skills to Hermes Agent or other AI agents
 
-VERSION="1.7.1"
+VERSION="1.7.2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
 SKILLS_DIR="$REPO_ROOT/skills"
@@ -225,18 +225,18 @@ validate_skill() {
     # Check YAML frontmatter
     if ! grep -q "^---$" "$skill_file"; then
         print_msg "$RED" "  ✗ Missing YAML frontmatter"
-        ((errors++))
+        errors=$((errors + 1))
     fi
     
     # Check required fields
     if ! grep -q "^name:" "$skill_file"; then
         print_msg "$RED" "  ✗ Missing 'name' field"
-        ((errors++))
+        errors=$((errors + 1))
     fi
     
     if ! grep -q "^description:" "$skill_file"; then
         print_msg "$RED" "  ✗ Missing 'description' field"
-        ((errors++))
+        errors=$((errors + 1))
     fi
     
     if [ $errors -eq 0 ]; then
@@ -329,9 +329,9 @@ install_category() {
         
         while IFS= read -r skill_file; do
             if validate_skill "$skill_file"; then
-                ((valid++))
+                valid=$((valid + 1))
             else
-                ((invalid++))
+                invalid=$((invalid + 1))
             fi
         done < <(find "$source_dir" -name "SKILL.md" -type f)
         
@@ -419,10 +419,10 @@ install_all() {
             if install_category "$cat_name"; then
                 local skill_count
                 skill_count=$(find "$dir" -name "SKILL.md" -type f | wc -l)
-                ((total_skills += skill_count))
-                ((total_categories++))
+                total_skills=$((total_skills + skill_count))
+                total_categories=$((total_categories + 1))
             else
-                ((failed_categories++))
+                failed_categories=$((failed_categories + 1))
             fi
             
             echo ""
