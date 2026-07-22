@@ -9,7 +9,7 @@ flask>=3.0.0
 flask-cors>=4.0.0
 
 # release.py (Telegram notifications)
-requests>=2.31.0
+requests>=2.34.2
 
 # CI / validation helpers
 PyYAML>=6.0
