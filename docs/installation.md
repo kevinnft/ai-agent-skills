@@ -9,15 +9,17 @@ Complete guide to installing AI Agent Skills for various AI coding agents.
 ### For Hermes Agent (Recommended)
 
 ```bash
-# Clone repository
-git clone https://github.com/kevinnft/ai-agent-skills.git
+# Clone repository (submodules required for full 191 skills)
+git clone --recurse-submodules https://github.com/kevinnft/ai-agent-skills.git
 cd ai-agent-skills
 
-# Install all skills
-./scripts/install.sh
+# Recommended first install: curated starter pack
+./scripts/install.sh --preset developer
 
-# Restart Hermes
-# Skills will auto-load on next session
+# Or install everything
+./scripts/install.sh --all
+
+# Restart Hermes — skills auto-load on next session
 ```
 
 ---
@@ -32,62 +34,65 @@ The installation script handles everything automatically:
 # Install all skills
 ./scripts/install.sh --all
 
+# Install a curated preset (preferred for first-time users)
+./scripts/install.sh --preset developer
+
 # Install specific category
 ./scripts/install.sh --category addyosmani
 
-# Validate before installing
-./scripts/install.sh --all --validate
+# Lint only (no filesystem writes)
+./scripts/install.sh --validate-only
 
-# List available categories
+# Preview without copying
+./scripts/install.sh --dry-run --preset minimal
+
+# List available categories / presets
 ./scripts/install.sh --list
+./scripts/install.sh --list-presets
 ```
 
 **Features:**
-- ✅ Automatic target detection
-- ✅ Validation before install
-- ✅ Progress tracking
-- ✅ Error handling
+- ✅ Automatic target detection (`--agent hermes|claude|cursor`)
+- ✅ Duplicate-name resolution (`--prefer`)
+- ✅ Validation / dry-run modes
+- ✅ Submodule-empty warning
 - ✅ Colored output
 
 ---
 
-### Method 2: Manual Installation
+### Method 2: Agent-specific installer targets
+
+Prefer the installer over raw `cp -r` so duplicate skill names and git submodules are handled correctly.
 
 #### For Hermes Agent
 
 ```bash
-# Copy all skills
-cp -r skills/* ~/.hermes/skills/
-
-# Or copy specific category
-cp -r skills/addyosmani ~/.hermes/skills/
+./scripts/install.sh --agent hermes --preset developer
 ```
 
 #### For Claude Code
 
 ```bash
-# Copy all skills
-cp -r skills/* ~/.claude/skills/
-
-# Or use install script
-./scripts/install.sh --agent claude
+./scripts/install.sh --agent claude --preset developer
 ```
 
 #### For Cursor
 
 ```bash
-# Copy all skills
-cp -r skills/* ~/.cursor/skills/
-
-# Or use install script
-./scripts/install.sh --agent cursor
+./scripts/install.sh --agent cursor --preset developer
 ```
 
 #### For Custom Agent
 
 ```bash
-# Specify custom target directory
-./scripts/install.sh --target /path/to/your/agent/skills
+./scripts/install.sh --agent custom --target /path/to/your/agent/skills --preset minimal
+```
+
+#### Manual copy (not recommended)
+
+```bash
+# Only if you intentionally want last-write-wins behavior
+cp -r skills/* ~/.hermes/skills/
 ```
 
 ---
@@ -100,7 +105,7 @@ cp -r skills/* ~/.cursor/skills/
 ./scripts/install.sh --all
 ```
 
-Installs all 191 skills across 26 populated categories.
+Installs all 191 skills across 28 populated categories.
 
 ---
 

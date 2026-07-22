@@ -25,9 +25,8 @@
   <a href="https://github.com/kevinnft/ai-agent-skills"><img alt="Repo size" src="https://img.shields.io/github/repo-size/kevinnft/ai-agent-skills?style=flat-square&color=A8E6CF&labelColor=2D3748" /></a>
   <a href="https://kevinnft.github.io/ai-agent-skills/"><img alt="Website" src="https://img.shields.io/website?url=https%3A%2F%2Fkevinnft.github.io%2Fai-agent-skills%2F&style=flat-square&labelColor=2D3748&color=B5EAD7&label=catalog" /></a>
   <a href="https://github.com/kevinnft/ai-agent-skills/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/kevinnft/ai-agent-skills?style=flat-square&color=FFD93D&labelColor=2D3748" /></a>
-  <a href="https://github.com/kevinnft/ai-agent-skills/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/kevinnft/ai-agent-skills/total?style=flat-square&color=7AB8FF&labelColor=2D3748" /></a>
   <img alt="Python 3.7+" src="https://img.shields.io/badge/python-3.7%2B-A8E6CF?style=flat-square&labelColor=2D3748" />
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/kevinnft/ai-agent-skills"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/kevinnft/ai-agent-skills?style=flat-square&labelColor=2D3748&color=B5EAD7&label=openssf" /></a>
+  <a href="./SECURITY.md"><img alt="Security policy" src="https://img.shields.io/badge/security-policy-B5EAD7?style=flat-square&labelColor=2D3748" /></a>
 </p>
 
 <p>
@@ -120,7 +119,8 @@ cd ai-agent-skills && ./scripts/install.sh
 </td><td>
 
 ```bash
-cp -r skills/* ~/.claude/skills/
+git clone --recurse-submodules https://github.com/kevinnft/ai-agent-skills.git
+cd ai-agent-skills && ./scripts/install.sh --agent claude --preset developer
 ```
 
 </td></tr>
@@ -131,7 +131,8 @@ cp -r skills/* ~/.claude/skills/
 </td><td>
 
 ```bash
-cp -r skills/* ~/.cursor/skills/
+git clone --recurse-submodules https://github.com/kevinnft/ai-agent-skills.git
+cd ai-agent-skills && ./scripts/install.sh --agent cursor --preset developer
 ```
 
 </td></tr>
@@ -142,7 +143,7 @@ cp -r skills/* ~/.cursor/skills/
 </td><td>
 
 ```bash
-cp -r skills/* /path/to/your/agent/skills/
+./scripts/install.sh --agent custom --target /path/to/your/agent/skills --preset minimal
 ```
 
 </td></tr>
@@ -195,7 +196,17 @@ cd ai-agent-skills && python scripts/install.py
 
 A timestamped backup is created before each removal unless you pass `--no-backup`.
 
-> **Tip:** start with one preset. `--preset minimal` is the smallest meaningful slice. If you like the way the agentic loop feels, scale up with `--preset developer` or another category. The rest is one `cp` away — or one `uninstall.sh` invocation back.
+> **Tip:** start with one preset. `--preset minimal` is the smallest meaningful slice. If you like the way the agentic loop feels, scale up with `--preset developer` or another category. Prefer the installer over raw `cp -r` so duplicate names and submodules are handled correctly.
+
+### Dual-use / red-team skills
+
+A small number of skills document security research or dual-use workflows (notably `red-teaming/godmode`). They are opt-in:
+
+- Not required for normal coding/research presets (`minimal`, `developer`, `researcher`, `content-creator`, `devops`)
+- Included only via `--category red-teaming` or `--preset agentic`
+- Review the skill body before enabling, and only use against systems you own or are authorized to test
+
+See [`SECURITY.md`](./SECURITY.md) for reporting and dual-use guidance.
 
 ---
 
@@ -251,7 +262,7 @@ Every `SKILL.md` declares where it came from. Run `grep -h "^origin:" skills/**/
 ```text
        ┌─────────────────────────────────────────────────────────────┐
    89  │ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                        │  aggregated
-   61  │ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                                    │  original
+   63  │ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓                                   │  original
    22  │ ▓▓▓▓▓▓▓▓▓                                                   │  unknown ⚠
    11  │ ▓▓▓▓                                                        │  adapted
        └─────────────────────────────────────────────────────────────┘
@@ -263,7 +274,7 @@ Every `SKILL.md` declares where it came from. Run `grep -h "^origin:" skills/**/
 | `origin:` | Count | Meaning |
 |---|--:|---|
 | 🟦 `aggregated` | **89** | Top-level frontmatter copied from a named upstream repo with full attribution (`addyosmani/`, `mattpocock/`, `superpowers/`, `NousResearch/hermes-agent`, `JimLiu/baoyu-skills`) |
-| 🟩 `original` | **61** | Authored for this repo's ecosystem (Hermes / Nous Research / Orchestra / community) |
+| 🟩 `original` | **63** | Authored for this repo's ecosystem (Hermes / Nous Research / Orchestra / community) |
 | 🟧 `adapted` | **11** | Materially edited from a named upstream — see `source_url` |
 | 🟥 `unknown` | **22** | Author present in frontmatter but upstream repo not yet identified — **help wanted!** |
 
@@ -291,7 +302,7 @@ The installer **auto-resolves** these: by default it keeps the `superpowers/` co
 
 | Script | Purpose | Notes |
 |---|---|---|
-| [`install.sh`](scripts/install.sh) | Copy skills to your agent's skills dir (Linux/macOS) | `--all`, `--category`, `--list`, `--validate` |
+| [`install.sh`](scripts/install.sh) | Copy skills to your agent's skills dir (Linux/macOS) | `--preset`, `--dry-run`, `--validate-only`, `--prefer`, `--agent` |
 | [`install.py`](scripts/install.py) | Cross-platform installer (Windows/macOS/Linux) | Same flags as install.sh, Python 3.7+ stdlib only |
 | [`validate.sh`](scripts/validate.sh) | Lint frontmatter + broken links | Non-zero exit on failure |
 | [`update.sh`](scripts/update.sh) | Pull latest, back up existing, apply | Safe re-run |
@@ -299,7 +310,7 @@ The installer **auto-resolves** these: by default it keeps the `superpowers/` co
 | [`quality-dashboard.py`](scripts/quality-dashboard.py) | Self-scored repo health metric | **Heuristic — not third-party validation** |
 | [`skills-api.py`](scripts/skills-api.py) | Local REST server (`:5555`) | `GET /api/skills`, `GET /api/skills/search?q=...` |
 | [`generate_site.py`](scripts/generate_site.py) | Generate searchable HTML catalog | Outputs `docs/index.html` |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Validation + pytest on push/PR | 22 unit tests |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Validation + pytest on push/PR | 28 unit tests (ubuntu + macos) |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Deploy searchable catalog to GitHub Pages | Auto on push to main |
 | [`.github/workflows/upstream-sync-check.yml`](.github/workflows/upstream-sync-check.yml) | Weekly drift report from upstream sources | Mondays 06:17 UTC |
 | [`.github/workflows/auto-label.yml`](.github/workflows/auto-label.yml) | PR/issue auto-labeling | 35 labels |
@@ -313,7 +324,7 @@ All tooling MIT-licensed under [`LICENSE`](./LICENSE).
 ```text
   191  SKILL.md files                            ✅ verified each release
    28  populated categories                      ✅
-  161  skills with source_repo metadata          (89 aggregated + 11 adapted + 61 original-self-link)
+  185  non-submodule skills with origin:         89 aggregated · 63 original · 11 adapted · 22 unknown
    22  skills awaiting upstream identification   🤝 help wanted
    11  scripts under scripts/
     4  GitHub Actions workflows                  CI · auto-label · upstream-sync-check · pages
@@ -392,6 +403,20 @@ Yes — the [searchable catalog](https://kevinnft.github.io/ai-agent-skills/) is
 <br/>
 
 Yes. Use `python scripts/install.py` — it's a cross-platform installer with the same flags as `install.sh`, requires only Python 3.7+ stdlib (no pip dependencies).
+</details>
+
+<details>
+<summary><b>Why not just <code>cp -r skills/*</code> into my agent folder?</b></summary>
+<br/>
+
+Raw copy works for a quick try, but the installer is safer: it resolves same-name duplicates via `--prefer`, warns on empty git submodules, supports `--dry-run` / `--validate-only`, and maps `--agent claude|cursor|hermes` to the right target path.
+</details>
+
+<details>
+<summary><b>Are there dual-use / red-team skills?</b></summary>
+<br/>
+
+Yes — a small set (for example `red-teaming/godmode`) documents security-research workflows. They are not in the default coding presets; install only if you need them and only for authorized testing. See [`SECURITY.md`](./SECURITY.md).
 </details>
 
 ---

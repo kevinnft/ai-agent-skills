@@ -23,7 +23,7 @@ from pathlib import Path
 # Constants
 # ---------------------------------------------------------------------------
 
-VERSION = "1.7.1"
+VERSION = "1.7.2"
 
 # Skills that exist under multiple categories. The installer keeps a single
 # copy per name based on --prefer (default: superpowers).
