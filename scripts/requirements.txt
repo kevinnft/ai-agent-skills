@@ -2,7 +2,7 @@
 # Install with: pip install -r scripts/requirements.txt
 
 # quality-dashboard.py
-PyGithub>=2.1.1
+PyGithub>=2.9.1
 
 # skills-api.py
 flask>=3.0.0
