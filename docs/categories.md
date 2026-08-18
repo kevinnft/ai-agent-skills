@@ -3,7 +3,7 @@
 Auto-generated catalog of every skill, grouped by category.
 Run `python3 scripts/generate_catalog.py` to refresh after editing frontmatter.
 
-**Totals:** 191 skills across 28 categories.
+**Totals:** 192 skills across 28 categories.
 
 Legend: 🟦 aggregated · 🟩 original · 🟧 adapted · 🟥 unknown · 🇨🇳 zh
 
@@ -252,6 +252,14 @@ Legend: 🟦 aggregated · 🟩 original · 🟧 adapted · 🟥 unknown · 🇨
 | [hermes-agent](https://github.com/kevinnft/ai-agent-skills) | Configure, extend, or contribute to Hermes Agent. | 🟩 |
 | [opencode](https://github.com/kevinnft/ai-agent-skills) | Delegate coding to OpenCode CLI (features, PR review). | 🟩 |
 
+## `social-media/` — 3 skill(s)
+
+| Skill | Description | Origin |
+|---|---|:--:|
+| [hermes-tweet](https://github.com/Xquik-dev/hermes-tweet/tree/39ac9ae51cb8c72a18b6224e3775e95bbab4e130/skills/hermes-tweet) | Use Xquik from Hermes Agent for X search, posting, replies, likes, retweets, follows, DMs, monitors, extraction jobs, draws, media, and tre… | 🟦 |
+| `social-media-account-audit` | Audit social media accounts (TikTok, IG, etc.): scrape profiles, calculate engagement metrics, diagnose performance drops, interpret analyt… | 🟥 |
+| [xurl](https://github.com/NousResearch/hermes-agent/tree/main/skills/social-media/xurl) | X/Twitter via xurl CLI: post, search, DM, media, v2 API. | 🟦 |
+
 ## `gaming/` — 2 skill(s)
 
 | Skill | Description | Origin |
@@ -265,13 +273,6 @@ Legend: 🟦 aggregated · 🟩 original · 🟧 adapted · 🟥 unknown · 🇨
 |---|---|:--:|
 | [obsidian](https://github.com/NousResearch/hermes-agent/tree/main/skills/note-taking/obsidian) | Read, search, create, and edit notes in the Obsidian vault. | 🟦 |
 | `obsidian-mobile-sync` | Setup Obsidian mobile sync via GitHub (free) or Obsidian Sync (paid). Includes GitHub CLI automation, MGit/Working Copy setup, and Mnemosyn… | 🟥 |
-
-## `social-media/` — 2 skill(s)
-
-| Skill | Description | Origin |
-|---|---|:--:|
-| `social-media-account-audit` | Audit social media accounts (TikTok, IG, etc.): scrape profiles, calculate engagement metrics, diagnose performance drops, interpret analyt… | 🟥 |
-| [xurl](https://github.com/NousResearch/hermes-agent/tree/main/skills/social-media/xurl) | X/Twitter via xurl CLI: post, search, DM, media, v2 API. | 🟦 |
 
 ## `software-copyright/` — 2 skill(s)
 
